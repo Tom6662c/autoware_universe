@@ -91,7 +91,7 @@ jobs:
 
       - name: Attempt to restore ccache
         if: ${{ inputs.pull-ccache }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             /root/.ccache
@@ -148,7 +148,7 @@ jobs:
       # Only keep save the -cuda version because cuda packages covers non-cuda packages too
       - name: Push the ccache cache (if inputs.container-suffix == '-cuda' AND inputs.push-ccache)
         if: ${{ inputs.push-ccache }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             /root/.ccache
