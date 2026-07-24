@@ -60,7 +60,9 @@
   <!-- External interfaces -->
   <arg name="number_of_cameras"/>
   <arg name="node/pointcloud_container"/>
+  <arg name="node/centerpoint_container" default="$(var node/pointcloud_container)"/>
   <arg name="input/pointcloud"/>
+  <arg name="input/centerpoint_pointcloud" default="$(var input/pointcloud)"/>
   <arg name="input/obstacle_segmentation/pointcloud" default="/perception/obstacle_segmentation/pointcloud"/>
   <arg name="input/camera0/image"/>
   <arg name="input/camera0/info"/>
@@ -265,8 +267,10 @@
     <!-- Lidar dnn-based detectors-->
     <include file="$(find-pkg-share tier4_perception_launch)/launch/object_recognition/detection/detector/lidar_dnn_detector.launch.xml">
       <arg name="input/pointcloud" value="$(var input/pointcloud)"/>
+      <arg name="input/centerpoint_pointcloud" value="$(var input/centerpoint_pointcloud)"/>
       <arg name="output/objects" value="$(var lidar_ml_detector/output/objects)"/>
       <arg name="node/pointcloud_container" value="$(var node/pointcloud_container)"/>
+      <arg name="node/centerpoint_container" value="$(var node/centerpoint_container)"/>
       <arg name="lidar_detection_model_type" value="$(var lidar_detection_model_type)"/>
       <arg name="lidar_detection_model_name" value="$(var lidar_detection_model_name)"/>
       <arg name="lidar_short_range_detection_model_type" value="$(var lidar_short_range_detection_model_type)"/>

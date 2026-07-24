@@ -70,6 +70,8 @@
 
   <!-- Common parameters -->
   <arg name="input/pointcloud" default="/sensing/lidar/concatenated/pointcloud" description="The topic will be used in the detection module"/>
+  <arg name="input/centerpoint_pointcloud" default="$(var input/pointcloud)" description="optional CenterPoint-specific pointcloud input"/>
+  <arg name="centerpoint_container_name" default="$(var pointcloud_container_name)"/>
   <arg name="mode" default="camera_lidar_fusion">
     <choice value="camera"/>
     <choice value="camera_lidar_radar_fusion"/>
@@ -129,6 +131,7 @@
   <arg name="camera_vru_detector_rois_ids" default="[0]" description="list of rois ids used for detecting VRU."/>
   <arg name="ml_camera_lidar_merger_priority_mode" default="0" description="priority mode for ml and camera_lidar merger, options: `0: Object0`, `1: Object1`, `2: ConfidenceBased`, `3: ClassBased`"/>
   <arg name="pointcloud_container_name" default="pointcloud_container"/>
+  <arg name="obstacle_segmentation_container_name" default="$(var pointcloud_container_name)"/>
   <arg name="input/concatenation_info" default="/sensing/lidar/concatenated/pointcloud_info"/>
 
   <!-- Pipeline junctions -->
@@ -223,7 +226,7 @@
         <arg name="base_frame" value="base_link"/>
         <arg name="use_intra_process" value="true"/>
         <arg name="use_multithread" value="true"/>
-        <arg name="pointcloud_container_name" value="$(var pointcloud_container_name)"/>
+        <arg name="pointcloud_container_name" value="$(var obstacle_segmentation_container_name)"/>
         <arg name="input/pointcloud" value="$(var perception_pointcloud)"/>
         <arg name="obstacle_segmentation_ground_segmentation_param_path" value="$(var obstacle_segmentation_ground_segmentation_param_path)"/>
         <arg name="use_single_frame_filter" value="$(var use_obstacle_segmentation_single_frame_filter)"/>
@@ -295,6 +298,8 @@
           <arg name="input/camera8/rois" value="$(var detection_rois8)"/>
           <arg name="input/concatenation_info" value="$(var input/concatenation_info)"/>
           <arg name="input/pointcloud" value="$(var perception_pointcloud)"/>
+          <arg name="input/centerpoint_pointcloud" value="$(var input/centerpoint_pointcloud)"/>
+          <arg name="node/centerpoint_container" value="$(var centerpoint_container_name)"/>
           <arg name="node/pointcloud_container" value="$(var pointcloud_container_name)"/>
           <arg name="input/radar" value="$(var input/radar)"/>
           <arg name="sync_param_path" value="$(var object_recognition_detection_fusion_sync_param_path)"/>
